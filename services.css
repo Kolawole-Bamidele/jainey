@@ -1,0 +1,615 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background:ash ;
+  color: #111;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background:transparent ;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #b8860b;
+  font-style: oblique;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-links ul li a {
+  text-decoration: none;
+  color: #111;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links ul li a:hover {
+  color: goldenrod;
+}
+
+.btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #b8860b, #ffd67a);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: 0.5s;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg,#ffd67a,#b8860b);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: #111;
+  border-radius: 2px;
+}
+
+/* Mobile Nav */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 70%;
+  height: 100%;
+  background: transparent;
+  color: #fff;
+  padding: 2rem;
+  transition: left 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  z-index: 2000;
+}
+
+.mobile-nav.active {
+  left: 0;
+}
+
+.mobile-nav .close-btn {
+  font-size: 2rem;
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.mobile-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mobile-nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.2rem;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+/* Slide-in animation only applies when menu is active */
+.mobile-nav.active ul li a {
+  animation: slideIn 0.5s ease forwards;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+/* Button inside mobile nav */
+.mobile-nav .btn {
+  align-self: flex-start;
+  background: goldenrod;
+}
+
+/* Slide-in animation */
+@keyframes slideIn {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.mobile-nav.active ul li {
+  animation: slideIn 0.5s ease forwards;
+}
+
+.mobile-nav.active ul li:nth-child(1) { animation-delay: 0.1s; }
+.mobile-nav.active ul li:nth-child(2) { animation-delay: 0.2s; }
+.mobile-nav.active ul li:nth-child(3) { animation-delay: 0.3s; }
+.mobile-nav.active ul li:nth-child(4) { animation-delay: 0.4s; }
+.mobile-nav.active ul li:nth-child(5) { animation-delay: 0.5s; }
+.mobile-nav.active ul li:nth-child(6) { animation-delay: 0.6s; }
+
+/* Overlay with dark + blur effect */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5); /* dark layer */
+  backdrop-filter: blur(6px);   /* blur effect */
+  -webkit-backdrop-filter: blur(6px); /* Safari support */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 1500;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* Services Hero */
+.services-hero {
+  background: url('images/IMG_5814.jpeg') center/cover no-repeat;
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #fff;
+}
+
+.services-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.services-hero .overlay-text {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.services-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+/* Services Intro */
+.services-intro {
+  padding: 60px 5%;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+/* Services Grid */
+.services-grid {
+  padding: 80px 5%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: #fff;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.service-card i {
+  font-size: 2rem;
+  color: goldenrod;
+  margin-bottom: 15px;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Process */
+.process {
+  background: #f9f9f9;
+  padding: 80px 5%;
+  text-align: center;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.step {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.step span {
+  display: inline-block;
+  background: goldenrod;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+/* CTA */
+.cta {
+  padding: 80px 5%;
+  text-align: center;
+  background: #333;
+  color: #fff;
+}
+
+.cta .btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: goldenrod;
+  color: #fff;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.cta .btn:hover {
+  background: #b8860b;
+}
+
+
+/* Contact Section */
+.contact {
+  padding: 80px 5%;
+  background: #f9f9f9;
+}
+
+.contact .section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.contact-info h3 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  color: #111;
+}
+
+.contact-info p {
+  margin-bottom: 10px;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.social-links {
+  margin-top: 20px;
+}
+
+.social-links a {
+  margin-right: 15px;
+  font-size: 1.2rem;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: goldenrod;
+}
+
+.contact-form .form-group {
+  margin-bottom: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: goldenrod;
+}
+
+.btn-submit {
+  background: goldenrod;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: #111;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .portfolio p {
+  max-width: 370px;
+}
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* Footer */
+.footer {
+  background: #111;
+  color: #ddd;
+  padding: 60px 5% 20px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer h3 {
+  color: goldenrod;
+  margin-bottom: 15px;
+}
+
+.footer h4 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.footer p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #ddd;
+  transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: goldenrod;
+}
+
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.newsletter input {
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+}
+
+.newsletter button {
+  background: goldenrod;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.newsletter button:hover {
+  background: #fff;
+  color: #111;
+}
+
+.footer .social-links {
+  margin-top: 15px;
+}
+
+.footer .social-links a {
+  margin-right: 15px;
+  font-size: 1.2rem;
+  color: #ddd;
+  transition: color 0.3s ease;
+}
+
+.footer .social-links a:hover {
+  color: goldenrod;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background: #fff;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #111;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #444;
+  transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+  color: goldenrod;
+}
+
+.booking-form .form-group {
+  margin-bottom: 15px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  border-color: goldenrod;
+}
+
+.booking-form .btn-submit {
+  background: goldenrod;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.booking-form .btn-submit:hover {
+  background: #111;
+}
+
+.modal { z-index: 3000; }
+.overlay { z-index: 1500; } /* keep overlay below modal */
